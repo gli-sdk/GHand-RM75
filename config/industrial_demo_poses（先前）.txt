@@ -1,0 +1,124 @@
+# ============================================================
+# RM75-B + GHand5 工业自动演示 — 关节角度配置 (单位: °)
+# ============================================================
+# 13 组关节角度:
+#   1 个中间位 + 6 个预按压位 + 6 个按压位
+#   Home 位置在点击"开始演示"时从机械臂当前位置自动捕获
+# ============================================================
+
+# === Intermediate (中间位) ===
+joint_1 = 139.64
+joint_2 = -18.30
+joint_3 = -17.95
+joint_4 = -66.01
+joint_5 = 0.23
+joint_6 = -38.72
+joint_7 = 46.83
+
+# === Pre-press 1 ===
+joint_1 = 162.72
+joint_2 = -15.54
+joint_3 = 11.32
+joint_4 = -79.10
+joint_5 = -6.08
+joint_6 = -82.67
+joint_7 = 46.83
+
+# === Press 1 ===
+joint_1 = 162.02
+joint_2 = -16.58
+joint_3 = 12.00
+joint_4 = -80.85
+joint_5 = -6.60
+joint_6 = -80.50
+joint_7 = 46.84
+
+# === Pre-press 2 ===
+joint_1 = 162.11
+joint_2 = -15.42
+joint_3 = 17.50
+joint_4 = -80.18
+joint_5 = -2.20
+joint_6 = -82.32
+joint_7 = 46.84
+
+# === Press 2 ===
+joint_1 = 162.10
+joint_2 = -17.38
+joint_3 = 17.50
+joint_4 = -80.19
+joint_5 = -2.13
+joint_6 = -81.30
+joint_7 = 46.83
+
+# === Pre-press 3 ===
+joint_1 = 163.18
+joint_2 = -14.81
+joint_3 = 26.73
+joint_4 = -82.43
+joint_5 = -2.24
+joint_6 = -80.07
+joint_7 = 46.84
+
+# === Press 3 ===
+joint_1 = 163.13
+joint_2 = -16.63
+joint_3 = 26.66
+joint_4 = -82.42
+joint_5 = -2.21
+joint_6 = -80.06
+joint_7 = 46.84
+
+# === Pre-press 4 ===
+joint_1 = 163.34
+joint_2 = -24.98
+joint_3 = 30.01
+joint_4 = -71.24
+joint_5 = -8.57
+joint_6 = -77.76
+joint_7 = 46.92
+
+# === Press 4 ===
+joint_1 = 163.36
+joint_2 = -25.02
+joint_3 = 30.01
+joint_4 = -73.16
+joint_5 = -8.57
+joint_6 = -76.80
+joint_7 = 46.92
+
+# === Pre-press 5 ===
+joint_1 = 160.20
+joint_2 = -24.30
+joint_3 = 24.93
+joint_4 = -70.27
+joint_5 = -8.60
+joint_6 = -80.12
+joint_7 = 46.92
+
+# === Press 5 ===
+joint_1 = 160.20
+joint_2 = -25.91
+joint_3 = 24.93
+joint_4 = -70.29
+joint_5 = -8.60
+joint_6 = -79.16
+joint_7 = 46.91
+
+# === Pre-press 6 ===
+joint_1 = 151.62
+joint_2 = -25.54
+joint_3 = 24.84
+joint_4 = -68.47
+joint_5 = -9.06
+joint_6 = -80.07
+joint_7 = 46.91
+
+# === Press 6 ===
+joint_1 = 152.35
+joint_2 = -27.50
+joint_3 = 24.80
+joint_4 = -67.60
+joint_5 = -9.74
+joint_6 = -80.96
+joint_7 = 46.92

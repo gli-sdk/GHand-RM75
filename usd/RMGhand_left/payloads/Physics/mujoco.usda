@@ -1,0 +1,690 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.3"
+    }
+    defaultPrim = "RMGhand_left"
+    doc = """Generated from Composed Stage of root layer /tmp/tmpgryizc3u/RMGhand_left.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_RMGhand_left_crk9m882/usdex_RMGhand_left/RMGhand_left.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_RMGhand_left_crk9m882/temp_RMGhand_left/RMGhand_left.usd
+
+
+Generated from Composed Stage of root layer /home/gl/RMGhand/usd/RMGhand_left_1/payloads/base.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "RMGhand_left"
+{
+    over "Physics"
+    {
+        def MjcActuator "joint_1_actuator"
+        {
+            uniform double mjc:forceRange:max = 60
+            uniform double mjc:forceRange:min = -60
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/joint_1>
+        }
+
+        def MjcActuator "joint_2_actuator"
+        {
+            uniform double mjc:forceRange:max = 60
+            uniform double mjc:forceRange:min = -60
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/joint_2>
+        }
+
+        def MjcActuator "joint_3_actuator"
+        {
+            uniform double mjc:forceRange:max = 30
+            uniform double mjc:forceRange:min = -30
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/joint_3>
+        }
+
+        def MjcActuator "joint_4_actuator"
+        {
+            uniform double mjc:forceRange:max = 30
+            uniform double mjc:forceRange:min = -30
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/joint_4>
+        }
+
+        def MjcActuator "joint_5_actuator"
+        {
+            uniform double mjc:forceRange:max = 10
+            uniform double mjc:forceRange:min = -10
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/joint_5>
+        }
+
+        def MjcActuator "joint_6_actuator"
+        {
+            uniform double mjc:forceRange:max = 10
+            uniform double mjc:forceRange:min = -10
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/joint_6>
+        }
+
+        def MjcActuator "joint_7_actuator"
+        {
+            uniform double mjc:forceRange:max = 10
+            uniform double mjc:forceRange:min = -10
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/joint_7>
+        }
+
+        def MjcActuator "little_mcp_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/little_mcp>
+        }
+
+        def MjcActuator "little_pip_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/little_pip>
+        }
+
+        def MjcActuator "little_dip_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/little_dip>
+        }
+
+        def MjcActuator "ring_mcp_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/ring_mcp>
+        }
+
+        def MjcActuator "ring_pip_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/ring_pip>
+        }
+
+        def MjcActuator "ring_dip_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/ring_dip>
+        }
+
+        def MjcActuator "middle_mcp_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/middle_mcp>
+        }
+
+        def MjcActuator "middle_pip_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/middle_pip>
+        }
+
+        def MjcActuator "middle_dip_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/middle_dip>
+        }
+
+        def MjcActuator "ff_mcp_aa_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/ff_mcp_aa>
+        }
+
+        def MjcActuator "index_mcp_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/index_mcp>
+        }
+
+        def MjcActuator "index_pip_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/index_pip>
+        }
+
+        def MjcActuator "index_dip_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/index_dip>
+        }
+
+        def MjcActuator "thumb_tmc_ps_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/thumb_tmc_ps>
+        }
+
+        def MjcActuator "thumb_tmc_aa_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/thumb_tmc_aa>
+        }
+
+        def MjcActuator "thumb_tmc_fe_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/thumb_tmc_fe>
+        }
+
+        def MjcActuator "thumb_mcp_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/thumb_mcp>
+        }
+
+        def MjcActuator "thumb_ip_actuator"
+        {
+            uniform double mjc:forceRange:max = 100
+            uniform double mjc:forceRange:min = -100
+            custom rel mjc:target
+            prepend rel mjc:target = </RMGhand_left/Physics/thumb_ip>
+        }
+
+        over "joint_7" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "little_mcp" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "ring_mcp" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "middle_mcp" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "ff_mcp_aa" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "thumb_tmc_ps" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "joint_6" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "joint_5" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "joint_4" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "joint_3" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "joint_2" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "joint_1" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "root_joint"
+        {
+        }
+
+        over "little_pip" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "little_dip" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "ring_pip" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "ring_dip" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "middle_pip" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "middle_dip" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "index_mcp" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "index_pip" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "index_dip" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "thumb_tmc_aa" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "thumb_tmc_fe" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "thumb_mcp" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "thumb_ip" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "base_link"
+        {
+            over "link_1"
+            {
+                over "link_2"
+                {
+                    over "link_3"
+                    {
+                        over "link_4"
+                        {
+                            over "link_5"
+                            {
+                                over "link_6"
+                                {
+                                    over "link_7"
+                                    {
+                                        over "little_mcp_link"
+                                        {
+                                            over "little_pip_link"
+                                            {
+                                                over "little_dip_link"
+                                                {
+                                                    over "little_dip_link"
+                                                    {
+                                                    }
+
+                                                    over "little_dip_link_1"
+                                                    {
+                                                    }
+                                                }
+
+                                                over "little_pip_link"
+                                                {
+                                                }
+
+                                                over "little_pip_link_1"
+                                                {
+                                                }
+                                            }
+
+                                            over "little_mcp_link"
+                                            {
+                                            }
+
+                                            over "little_mcp_link_1"
+                                            {
+                                            }
+                                        }
+
+                                        over "ring_mcp_link"
+                                        {
+                                            over "ring_pip_link"
+                                            {
+                                                over "ring_dip_link"
+                                                {
+                                                    over "ring_dip_link"
+                                                    {
+                                                    }
+
+                                                    over "ring_dip_link_1"
+                                                    {
+                                                    }
+                                                }
+
+                                                over "ring_pip_link"
+                                                {
+                                                }
+
+                                                over "ring_pip_link_1"
+                                                {
+                                                }
+                                            }
+
+                                            over "ring_mcp_link"
+                                            {
+                                            }
+
+                                            over "ring_mcp_link_1"
+                                            {
+                                            }
+                                        }
+
+                                        over "middle_mcp_link"
+                                        {
+                                            over "middle_pip_link"
+                                            {
+                                                over "middle_dip_link"
+                                                {
+                                                    over "middle_dip_link"
+                                                    {
+                                                    }
+
+                                                    over "middle_dip_link_1"
+                                                    {
+                                                    }
+                                                }
+
+                                                over "middle_pip_link"
+                                                {
+                                                }
+
+                                                over "middle_pip_link_1"
+                                                {
+                                                }
+                                            }
+
+                                            over "middle_mcp_link"
+                                            {
+                                            }
+
+                                            over "middle_mcp_link_1"
+                                            {
+                                            }
+                                        }
+
+                                        over "ff_mcp_aa_link"
+                                        {
+                                            over "index_mcp_link"
+                                            {
+                                                over "index_pip_link"
+                                                {
+                                                    over "index_dip_link"
+                                                    {
+                                                        over "index_dip_link"
+                                                        {
+                                                        }
+
+                                                        over "index_dip_link_1"
+                                                        {
+                                                        }
+                                                    }
+
+                                                    over "index_pip_link"
+                                                    {
+                                                    }
+
+                                                    over "index_pip_link_1"
+                                                    {
+                                                    }
+                                                }
+
+                                                over "index_mcp_link"
+                                                {
+                                                }
+
+                                                over "index_mcp_link_1"
+                                                {
+                                                }
+                                            }
+
+                                            over "ff_mcp_aa_link"
+                                            {
+                                            }
+
+                                            over "ff_mcp_aa_link_1"
+                                            {
+                                            }
+                                        }
+
+                                        over "thumb_tmc_ps_link"
+                                        {
+                                            over "thumb_tmc_aa_link"
+                                            {
+                                                over "thumb_tmc_fe_link"
+                                                {
+                                                    over "thumb_mcp_link"
+                                                    {
+                                                        over "thumb_ip_link"
+                                                        {
+                                                            over "thumb_ip_link"
+                                                            {
+                                                            }
+
+                                                            over "thumb_ip_link_1"
+                                                            {
+                                                            }
+                                                        }
+
+                                                        over "thumb_mcp_link"
+                                                        {
+                                                        }
+
+                                                        over "thumb_mcp_link_1"
+                                                        {
+                                                        }
+                                                    }
+
+                                                    over "thumb_tmc_fe_link"
+                                                    {
+                                                    }
+
+                                                    over "thumb_tmc_fe_link_1"
+                                                    {
+                                                    }
+                                                }
+
+                                                over "thumb_tmc_aa_link"
+                                                {
+                                                }
+
+                                                over "thumb_tmc_aa_link_1"
+                                                {
+                                                }
+                                            }
+
+                                            over "thumb_tmc_ps_link"
+                                            {
+                                            }
+
+                                            over "thumb_tmc_ps_link_1"
+                                            {
+                                            }
+                                        }
+
+                                        over "link_7"
+                                        {
+                                        }
+
+                                        over "base_link"
+                                        {
+                                        }
+
+                                        over "link_7_1"
+                                        {
+                                        }
+
+                                        over "base_link_1"
+                                        {
+                                        }
+                                    }
+
+                                    over "link_6"
+                                    {
+                                    }
+
+                                    over "link_6_1"
+                                    {
+                                    }
+                                }
+
+                                over "link_5"
+                                {
+                                }
+
+                                over "link_5_1"
+                                {
+                                }
+                            }
+
+                            over "link_4"
+                            {
+                            }
+
+                            over "link_4_1"
+                            {
+                            }
+                        }
+
+                        over "link_3"
+                        {
+                        }
+
+                        over "link_3_1"
+                        {
+                        }
+                    }
+
+                    over "link_2"
+                    {
+                    }
+
+                    over "link_2_1"
+                    {
+                    }
+                }
+
+                over "link_1"
+                {
+                }
+
+                over "link_1_1"
+                {
+                }
+            }
+
+            over "base_link"
+            {
+            }
+
+            over "base_link_1"
+            {
+            }
+        }
+    }
+
+    over "Materials"
+    {
+    }
+
+    over "VisualMaterials"
+    {
+    }
+}
+

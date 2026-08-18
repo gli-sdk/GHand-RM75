@@ -1,0 +1,79 @@
+# ============================================================
+# RM75-B + GHand5 工业自动演示 — 关节角度配置 (单位: °)
+# ============================================================
+# 7 组关节角度:
+#   1 个中间位 + 6 个预按压位
+#   Home 位置在点击"开始演示"时从机械臂当前位置自动捕获
+#   按压按钮: 食指末端弯曲, 触觉传感器力反馈控制停止
+#   force_threshold: 食指指尖法向力阈值 (单位: N)
+# ============================================================
+
+# === Intermediate (中间位) ===
+joint_1 = 79.10
+joint_2 = -45.63
+joint_3 = 24.55
+joint_4 = -87.93
+joint_5 = -101.96
+joint_6 = 36.75
+joint_7 = 46.79
+force_threshold = 10.0
+
+# === Pre-press 1 ===
+joint_1 = 116.86
+joint_2 = -63.95
+joint_3 = 53.14
+joint_4 = -71.57
+joint_5 = -163.55
+joint_6 = 72.02
+joint_7 = 60.81
+force_threshold = 10.0
+
+# === Pre-press 2 ===
+joint_1 = 115.38
+joint_2 = -63.94
+joint_3 = 50.90
+joint_4 = -71.56
+joint_5 = -164.89
+joint_6 = 82.34
+joint_7 = 44.20
+force_threshold = 10.0
+
+# === Pre-press 3 ===
+joint_1 = 111.94
+joint_2 = -64.44
+joint_3 = 42.29
+joint_4 = -77.17
+joint_5 = -160.53
+joint_6 = 88.71
+joint_7 = 33.83
+force_threshold = 10.0
+
+# === Pre-press 4 ===
+joint_1 = 124.47
+joint_2 = -64.43
+joint_3 = 47.98
+joint_4 = -77.91
+joint_5 = -162.32
+joint_6 = 83.53
+joint_7 = 38.79
+force_threshold = 10.0
+
+# === Pre-press 5 ===
+joint_1 = 124.81
+joint_2 = -64.43
+joint_3 = 46.19
+joint_4 = -77.38
+joint_5 = -156.49
+joint_6 = 76.33
+joint_7 = 33.39
+force_threshold = 10.0
+
+# === Pre-press 6 ===
+joint_1 = 127.20
+joint_2 = -68.72
+joint_3 = 39.88
+joint_4 = -75.17
+joint_5 = -144.16
+joint_6 = 71.60
+joint_7 = 33.42
+force_threshold = 10.0

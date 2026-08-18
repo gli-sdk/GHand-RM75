@@ -1,0 +1,134 @@
+# Pick-and-place keyframe configuration for RM75-B + GHand5
+# Units: meters, radians, frames (at 240 Hz).
+
+scene:
+  pedestal:                    # robot mounting platform (lower than work table)
+    size: [0.50, 0.50, 0.20]   # x, y, z
+    pos: [0.00, 0.00, 0.00]    # top surface at z=0.1 (lowered by 0.1 m)
+  table:
+    size: [0.80, 0.50, 0.40]    # x, y, z
+    pos: [0.55, 0.00, 0.20]     # center position; top surface at z=0.4
+  ball:
+    radius: 0.025
+    mass: 0.18
+    pos: [0.235, 0.000, 0.425]  # aligned with pregrasp/open-hand finger center
+  robot_root_pos: [0.00, 0.00, 0.10]
+  robot_root_rot: [0.00, 0.00, 0.00, 1.00]  # quaternion (w, x, y, z); rotate 180 deg around Z so arm reaches +x
+
+arm_joints:
+  - joint_1
+  - joint_2
+  - joint_3
+  - joint_4
+  - joint_5
+  - joint_6
+  - joint_7
+
+hand_active_joints:
+  - thumb_mcp
+  - thumb_tmc_fe
+  - thumb_tmc_aa
+  - thumb_tmc_ps
+  - index_pip
+  - index_mcp
+  - ff_mcp_aa
+  - middle_pip
+  - middle_mcp
+  - ring_pip
+  - ring_mcp
+  - little_pip
+  - little_mcp
+
+# Passive DIP coupling ratio: DIP = ratio * PIP
+dip_coupling_ratio: 0.67
+
+arm_poses:
+  home:
+    joint_1: -0.162316
+    joint_2: -0.043633
+    joint_3: -2.823943
+    joint_4: 0.951204
+    joint_5: -1.986185
+    joint_6: -0.129154
+    joint_7: 2.921681    # -9.3 -2.5 -161.8 54.5 -113.8 -7.4 167.4 deg (右手)
+  pregrasp:
+    joint_1: 0.0
+    joint_2: -0.247
+    joint_3: 0.029
+    joint_4: -1.960
+    joint_5: 0.203
+    joint_6: 0.049
+    joint_7: -1.819
+  lift:
+    joint_1: 0.0
+    joint_2: 0.6
+    joint_3: 0.0
+    joint_4: -1.57
+    joint_5: 0.0
+    joint_6: 0.0
+    joint_7: -2.618     # -308 deg
+  place:
+    joint_1: 0.0
+    joint_2: 0.6
+    joint_3: 0.0
+    joint_4: -2.0
+    joint_5: 0.0
+    joint_6: -1.0
+    joint_7: -2.618    # -308 deg
+
+hand_poses:
+  open:
+    # Slightly curled "open" hand: keeps all flexion joints away from their lower
+    # limit 0.0, which was causing high-frequency limit-contact jitter.
+    thumb_mcp: 0.10
+    thumb_tmc_fe: 0.10
+    thumb_tmc_aa: 0.45        # away from lower limit 0.349
+    thumb_tmc_ps: 0.1
+    index_pip: 0.05
+    index_mcp: 0.05
+    ff_mcp_aa: 0.05           # slight index abduction
+    middle_pip: 0.05
+    middle_mcp: 0.05
+    ring_pip: 0.05
+    ring_mcp: 0.05
+    little_pip: 0.05
+    little_mcp: 0.05
+  pregrasp:
+    thumb_mcp: 0.10
+    thumb_tmc_fe: 0.10
+    thumb_tmc_aa: 0.45
+    thumb_tmc_ps: -0.10
+    index_pip: 0.05
+    index_mcp: 0.05
+    ff_mcp_aa: 0.05
+    middle_pip: 0.05
+    middle_mcp: 0.05
+    ring_pip: 0.0
+    ring_mcp: 0.0
+    little_pip: 0.0
+    little_mcp: 0.0
+  grasp:
+    # Grasp pose read from /home/gl/图片/截图/7_11.png (RM75-B + GHand5 Control GUI)
+    thumb_mcp: 0.542
+    thumb_tmc_fe: 0.338
+    thumb_tmc_aa: 0.840
+    thumb_tmc_ps: 0.347
+    index_pip: 1.043
+    index_mcp: 0.913
+    ff_mcp_aa: 0.100            # reduced from image 0.165 to stay away from joint limit (±0.175) and avoid index/thumb collision jitter
+    middle_pip: 0.901
+    middle_mcp: 0.794
+    ring_pip: 1.038
+    ring_mcp: 1.266
+    little_pip: 1.355
+    little_mcp: 1.083
+
+# State machine timings (frames at 240 Hz)
+timings:
+  home: 30
+  reach: 60
+  grasp: 60
+  lift: 60
+  move_to_place: 60
+  release: 60
+  reset: 60

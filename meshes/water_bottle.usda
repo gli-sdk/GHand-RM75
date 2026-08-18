@@ -1,0 +1,110 @@
+#usda 1.0
+(
+    defaultPrim = "water_bottle"
+    metersPerUnit = 1.0
+    upAxis = "Z"
+    doc = """Realistic 350ml water bottle.
+
+    Collision: single cylinder matching original dimensions (r=0.023, h=0.182).
+    Visual:   body + neck + cap composite.
+
+    Total height = 0.13 (body) + 0.035 (neck) + 0.017 (cap) = 0.182 = BOTTLE_HEIGHT
+    """
+)
+
+def Xform "water_bottle" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysxRigidBodyAPI"]
+)
+{
+    # ── Rigid body physics (matching original RigidObjectCfg) ──
+    uniform bool physics:rigidBodyEnabled = true
+    uniform bool physics:disableGravity = true
+    float physics:mass = 0.37
+    uniform float physxRigidBody:maxDepenetrationVelocity = 0.1
+    uniform int physxRigidBody:solverPositionIterationCount = 48
+    uniform int physxRigidBody:solverVelocityIterationCount = 12
+
+    # ── Collision cylinder: MUST match original BOTTLE_RADIUS / BOTTLE_HEIGHT ──
+    def Cylinder "collision" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        uniform token purpose = "guide"
+        double radius = 0.023
+        double height = 0.182
+        # Contact offset matching original: contact_offset=0.008, rest_offset=0.001
+        float physics:contactOffset = 0.008
+        float physics:restOffset = 0.001
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    # ── Visual: Main body (bottom section) ──
+    def Cylinder "visual_body" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        uniform bool physics:collisionEnabled = false
+        double radius = 0.023
+        double height = 0.13
+        double3 xformOp:translate = (0, 0, -0.026)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </World/Looks/BottleBlue>
+    }
+
+    # ── Visual: Narrow neck ──
+    def Cylinder "visual_neck" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        uniform bool physics:collisionEnabled = false
+        double radius = 0.015
+        double height = 0.035
+        double3 xformOp:translate = (0, 0, 0.0565)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </World/Looks/BottleBlue>
+    }
+
+    # ── Visual: Red cap ──
+    def Cylinder "visual_cap" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        uniform bool physics:collisionEnabled = false
+        double radius = 0.02
+        double height = 0.017
+        double3 xformOp:translate = (0, 0, 0.0825)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </World/Looks/CapRed>
+    }
+}
+
+# ── Materials ──
+def Scope "Looks"
+{
+    def Material "BottleBlue"
+    {
+        token outputs:surface.connect = </Looks/BottleBlue/Shader.outputs:surface>
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.15, 0.4, 0.75)
+            float inputs:opacity = 0.65
+            float inputs:metallic = 0.05
+            float inputs:roughness = 0.4
+        }
+    }
+
+    def Material "CapRed"
+    {
+        token outputs:surface.connect = </Looks/CapRed/Shader.outputs:surface>
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.85, 0.15, 0.1)
+            float inputs:opacity = 1.0
+            float inputs:metallic = 0.1
+            float inputs:roughness = 0.3
+        }
+    }
+}
