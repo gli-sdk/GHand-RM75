@@ -2,13 +2,13 @@
 
 [English](README.md) | **简体中文**
 
-使用 RealMan RM75-B 七轴机械臂和 GHand5 左手或右手完成抓取与放置。你可以在 Isaac Lab 中调整关节、录制和回放轨迹，也可以通过桌面面板控制实机。
+使用 RealMan RM75-B 七轴机械臂和 GHand 5 左手或右手完成抓取与放置。你可以在 Isaac Lab 中调整关节、录制和回放轨迹，也可以通过桌面面板控制实机。
 
 [仿真指南](docs/simulation.zh.md) · [实机部署](docs/real_robot.zh.md) · [模型与轨迹](docs/models.zh.md)
 
 ## 实机演示
 
-![RM75-B 与 GHand5 配合抓起水瓶、抬升并放回原位](demo/rm75-grasp.gif)
+![RM75-B 与 GHand 5 配合抓起水瓶、抬升并放回原位](demo/rm75-grasp.gif)
 
 3.5 倍速预览 
 
@@ -18,7 +18,7 @@
 |---|---|---|
 | 查看组合模型 | URDF 或 USD 查看器 | [右手 URDF](urdf/RMGhand.urdf) · [左手 URDF](urdf/RMGhand_left.urdf) · [USD](usd/) |
 | 模拟抓取 | NVIDIA RTX 显卡、Isaac Sim 5.1.0、Isaac Lab 2.3.2 | [启动仿真](docs/simulation.zh.md) |
-| 操作实机 | RM75-B、GHand5、ROS 2 Humble 和设备驱动 | [连接与控制](docs/real_robot.zh.md) |
+| 操作实机 | RM75-B、GHand 5、ROS 2 Humble 和设备驱动 | [连接与控制](docs/real_robot.zh.md) |
 | 导入示教动作 | 机械臂轨迹和手指关键帧 | [轨迹转换](docs/models.zh.md) |
 
 ## 快速开始
@@ -55,9 +55,9 @@ python scripts/control_rmg_gui.py
 下图仅表示通信链路。使用机械臂工具端 RS485 时，灵巧手通过机械臂控制器通信。
 
 ```text
-PC ── ROS 2 / rm_driver ── RM75-B ── RS485 ── GHand5
-PC ── USB / RS485 ─────────────────────────── GHand5
-PC ── EtherCAT ────────────────────────────── GHand5
+PC ── ROS 2 / rm_driver ── RM75-B ── RS485 ── GHand 5
+PC ── USB / RS485 ─────────────────────────── GHand 5
+PC ── EtherCAT ────────────────────────────── GHand 5
 ```
 
 按[实机部署指南](docs/real_robot.zh.md)选择一种灵巧手通信方式。启动前确认急停可用并清空运动区域。直驱面板可独立控制灵巧手，关闭机械臂同步后手指仍可能运动。

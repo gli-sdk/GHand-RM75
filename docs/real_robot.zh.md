@@ -11,9 +11,9 @@
 | 控制对象 | 通信链路 | 所需组件 |
 | --- | --- | --- |
 | RM75-B | 控制文件 → [机械臂转发程序](../hardware/arm_direct_publisher.py) → ROS 2 → `rm_driver` | ROS 2 Humble、RealMan 驱动 |
-| GHand5 工具端 RS485 | 虚拟串口 → [Modbus 转发程序](../hardware/ghand_modbus_relay.py) → ROS 2 → 机械臂工具端 | RealMan 驱动、与控制器代数匹配的转发参数 |
-| GHand5 USB 转 RS485 | 支持直连的面板 → GHand Python SDK → 串口 | SDK 和串口访问权限 |
-| GHand5 EtherCAT | 工业演示面板 → GHand Python SDK → 网卡 | SDK 和 EtherCAT 网卡配置 |
+| GHand 5 工具端 RS485 | 虚拟串口 → [Modbus 转发程序](../hardware/ghand_modbus_relay.py) → ROS 2 → 机械臂工具端 | RealMan 驱动、与控制器代数匹配的转发参数 |
+| GHand 5 USB 转 RS485 | 支持直连的面板 → GHand Python SDK → 串口 | SDK 和串口访问权限 |
+| GHand 5 EtherCAT | 工业演示面板 → GHand Python SDK → 网卡 | SDK 和 EtherCAT 网卡配置 |
 
 ## 准备驱动和 SDK
 

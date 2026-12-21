@@ -2,13 +2,13 @@
 
 **English** | [简体中文](README.zh.md)
 
-Pick and place objects with a seven-axis RealMan RM75-B arm and a left or right GHand5. Adjust joints, record movements and replay trajectories in Isaac Lab, or control the physical arm and hand from a desktop panel.
+Pick and place objects with a seven-axis RealMan RM75-B arm and a left or right GHand 5. Adjust joints, record movements and replay trajectories in Isaac Lab, or control the physical arm and hand from a desktop panel.
 
 [Simulation](docs/simulation.md) · [Real robot](docs/real_robot.md) · [Models and trajectories](docs/models.md)
 
 ## Real-world demo
 
-![RM75-B and GHand5 grasp, lift and return a water bottle](demo/rm75-grasp.gif)
+![RM75-B and GHand 5 grasp, lift and return a water bottle](demo/rm75-grasp.gif)
 
 3.5× preview
 
@@ -18,7 +18,7 @@ Pick and place objects with a seven-axis RealMan RM75-B arm and a left or right 
 |---|---|---|
 | Inspect the assembly | URDF or USD viewer | [Right URDF](urdf/RMGhand.urdf) · [Left URDF](urdf/RMGhand_left.urdf) · [USD](usd/) |
 | Simulate a grasp | NVIDIA RTX GPU, Isaac Sim 5.1.0, Isaac Lab 2.3.2 | [Run the simulation](docs/simulation.md) |
-| Operate hardware | RM75-B, GHand5, ROS 2 Humble and device drivers | [Connect and control](docs/real_robot.md) |
+| Operate hardware | RM75-B, GHand 5, ROS 2 Humble and device drivers | [Connect and control](docs/real_robot.md) |
 | Import taught motions | Arm trajectory and hand keyframes | [Convert recordings](docs/models.md) |
 
 ## Quick start
@@ -55,9 +55,9 @@ python scripts/control_rmg_gui.py
 The diagram shows communication links only. With tool-port RS485, the hand communicates through the arm controller.
 
 ```text
-PC ── ROS 2 / rm_driver ── RM75-B ── RS485 ── GHand5
-PC ── USB / RS485 ─────────────────────────── GHand5
-PC ── EtherCAT ────────────────────────────── GHand5
+PC ── ROS 2 / rm_driver ── RM75-B ── RS485 ── GHand 5
+PC ── USB / RS485 ─────────────────────────── GHand 5
+PC ── EtherCAT ────────────────────────────── GHand 5
 ```
 
 Choose one hand connection in the [hardware guide](docs/real_robot.md). Check the emergency stop and clear the workspace before startup. Direct control panels can move the fingers even when arm synchronization is off.
