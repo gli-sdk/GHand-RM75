@@ -13,7 +13,7 @@ Generated from Composed Stage of root layer /tmp/urdf_import_RMGhand_right_jrgjs
 Generated from Composed Stage of root layer /tmp/urdf_import_RMGhand_right_jrgjslx7/temp_RMGhand_right/RMGhand_right.usd
 
 
-Generated from Composed Stage of root layer /home/gl/RMGhand/usd/RMGhand_right_combined/RMGhand_right/payloads/base.usd
+Generated from Composed Stage of root layer usd/RMGhand_right_combined/RMGhand_right/payloads/base.usd
 """
     kilogramsPerUnit = 1
     metersPerUnit = 1

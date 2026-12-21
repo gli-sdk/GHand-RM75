@@ -25,6 +25,8 @@ from tkinter import ttk
 import yaml
 import xml.etree.ElementTree as ET
 
+PKG_ROOT = Path(__file__).resolve().parents[1]
+
 try:
     from ghand import JointCommand, JointId, ProductType, configure_logging
     from ghand.ghand import CommType, GHand
@@ -34,16 +36,16 @@ except ImportError:
     HAS_GHAND_SDK = False
 
 # ── 自适应抓取 SDK 路径 ──
-_ADAPTIVE_GRASP_SRC = "/home/gl/GHand-Python-SDK/src/adaptive-grasp/src"
+_ADAPTIVE_GRASP_SRC = str(Path.home() / "GHand-Python-SDK/src/adaptive-grasp/src")
 if os.path.isdir(_ADAPTIVE_GRASP_SRC) and _ADAPTIVE_GRASP_SRC not in sys.path:
     sys.path.insert(0, _ADAPTIVE_GRASP_SRC)
 
 CONTROL_FILE = Path("/tmp/rmg_left_control.json")
 OBJ_CTRL_FILE = Path("/tmp/rmg_left_object_ctrl.json")
 OBJ_STATE_FILE = Path("/tmp/rmg_left_object_state.json")
-RECORD_FILE = Path("/home/gl/RMGhand/config/rmg_left_recording.json")
-CONFIG_FILE  = Path("/home/gl/RMGhand/config/pick_place_poses.yaml")
-URDF_FILE    = Path("/home/gl/RMGhand/urdf/RMGhand_left.urdf")
+RECORD_FILE = PKG_ROOT / "config/rmg_left_recording.json"
+CONFIG_FILE  = PKG_ROOT / "config/pick_place_poses.yaml"
+URDF_FILE    = PKG_ROOT / "urdf/RMGhand_left.urdf"
 
 # ── Bridge 模式直写参数 ─────────────────────────────────
 BRIDGE_PTY_PATH = "/tmp/ghand_tty"
@@ -215,6 +217,7 @@ class DirectControlGUI:
 
         # 模式
         self.hw_mode = "bridge"       # "direct"=SDK直驱 | "bridge"=ROS2桥接
+        self._ctrl_lock = threading.Lock()
         self.arm_sync_enabled = False  # 机械臂真机同步（默认关，需手动勾选）
         self.grasp_force_enabled = True  # 抓握力控模式
 
@@ -563,6 +566,14 @@ class DirectControlGUI:
 
     # ── 写仿真 JSON（arm + hand + 速度限制）──────────────
 
+    def _write_ctrl(self, ctrl: dict):
+        # 自动抓取线程和面板共用同一开关，回写旧数据时也必须遵守当前设置。
+        with self._ctrl_lock:
+            if not self.arm_sync_enabled:
+                ctrl["ros2_vel_limit_arm"] = 0.0
+            ctrl["arm_real_speed"] = min(self.real_arm_speed, ctrl.get("arm_real_speed", 1.0))
+            write_ctrl(ctrl)
+
     def _publish_sim_targets(self):
         """把所有目标 + 速度限制 + 同步/力控写入 control.json。"""
         ctrl = read_ctrl()
@@ -586,7 +597,7 @@ class DirectControlGUI:
         ctrl["grasp_force"] = self.grasp_force_enabled
         ctrl["arm_real_speed"] = self.real_arm_speed
         ctrl["mode"] = "manual"
-        write_ctrl(ctrl)
+        self._write_ctrl(ctrl)
 
     # ── 滑块回调 ─────────────────────────────────────────
 
@@ -651,7 +662,7 @@ class DirectControlGUI:
             if arm_preset:
                 ctrl = read_ctrl()
                 ctrl["arm_preset"] = arm_preset
-                write_ctrl(ctrl)
+                self._write_ctrl(ctrl)
                 for name, val in self.config["arm_poses"][arm_preset].items():
                     if name in self.slider_vars:
                         self.slider_vars[name].set(val)
@@ -1321,7 +1332,7 @@ class DirectControlGUI:
             ctrl = read_ctrl()
             ctrl["mode"] = "manual"
             ctrl["auto_command"] = ""
-            write_ctrl(ctrl)
+            self._write_ctrl(ctrl)
             print("[AUTO] 已切回 manual（5s冷却）")
 
     def _wait_arm_arrival(self, target: dict, timeout_s: float = 10.0, label: str = "") -> bool:
@@ -1361,7 +1372,7 @@ class DirectControlGUI:
     def _run_adaptive_grasp_subprocess(self):
         """启动独立自适应抓取脚本（subprocess）。"""
         import subprocess
-        script = "/home/gl/py/adaptive_grasp_ros2.py"
+        script = str(Path.home() / "py/adaptive_grasp_ros2.py")
         try:
             print("[AUTO] 启动自适应抓取脚本...")
             result = subprocess.run(
@@ -1603,10 +1614,10 @@ class DirectControlGUI:
                 jt[str(dof_map[name])] = rad
         ctrl["joint_targets_by_index"] = jt
         ctrl["dof_name_map"] = dof_map  # ★ 防止丢失
-        ctrl["ros2_vel_limit_arm"] = 0.08  # ★ 确保非零，否则 ROS2 不会动
+        ctrl["ros2_vel_limit_arm"] = 0.08
         ctrl["arm_real_speed"] = 0.08
         ctrl["mode"] = "manual"
-        write_ctrl(ctrl)
+        self._write_ctrl(ctrl)
 
     def _pp_move_arm_smooth(self, target_pose: dict, duration: float, label: str, slow: bool = False):
         """平滑移动机械臂（插值、缓入缓出），不保持手。"""
@@ -1642,7 +1653,7 @@ class DirectControlGUI:
             vel = 0.02 if slow else 0.06
             ctrl["ros2_vel_limit_arm"] = vel
             ctrl["arm_real_speed"] = vel
-            write_ctrl(ctrl)
+            self._write_ctrl(ctrl)
 
             self._programmatic = True
             try:
@@ -1700,7 +1711,7 @@ class DirectControlGUI:
             ctrl["dof_name_map"] = dof_map  # ★ 确保 dof_name_map 不丢失
             ctrl["ros2_vel_limit_arm"] = 0.08  # 很慢
             ctrl["arm_real_speed"] = 0.08
-            write_ctrl(ctrl)
+            self._write_ctrl(ctrl)
 
             self._programmatic = True
             try:
@@ -1747,7 +1758,7 @@ class DirectControlGUI:
         ctrl["dof_name_map"] = dof_map
         ctrl["ros2_vel_limit_arm"] = vel
         ctrl["arm_real_speed"] = vel
-        write_ctrl(ctrl)
+        self._write_ctrl(ctrl)
 
         # 更新 GUI 滑块
         self._programmatic = True
@@ -2027,7 +2038,7 @@ class DirectControlGUI:
 
     def _run_adaptive_grasp_script(self, no_release: bool = False):
         import subprocess
-        script = "/home/gl/py/adaptive_grasp_ros2.py"
+        script = str(Path.home() / "py/adaptive_grasp_ros2.py")
         obj = self._ag_obj_var.get()
         hold_s = self._ag_hold_var.get()
         args = ["python3", script, obj, hold_s]
@@ -2071,8 +2082,8 @@ class DirectControlGUI:
             print("[AUTO] ⚠ 录制文件无有效数据")
 
     def _load_grasp_from_file(self):
-        """从 /home/gl/RMGhand/config/grasp_target.txt 读取抓取姿态（°）。"""
-        path = "/home/gl/RMGhand/config/grasp_target.txt"
+        """从 config/grasp_target.txt 读取抓取姿态（°）。"""
+        path = str(PKG_ROOT / "config/grasp_target.txt")
         try:
             targets = {}
             with open(path) as f:
@@ -2150,25 +2161,25 @@ class DirectControlGUI:
         ctrl = read_ctrl()
         ctrl["mode"] = "manual"
         ctrl["auto_command"] = "stop"
-        write_ctrl(ctrl)
+        self._write_ctrl(ctrl)
 
     def _start_record(self):
         ctrl = read_ctrl()
         ctrl["record_command"] = "start_record"
-        write_ctrl(ctrl)
+        self._write_ctrl(ctrl)
         self.recording_var.set("● REC")
 
     def _stop_record(self):
         ctrl = read_ctrl()
         ctrl["record_command"] = "stop_record"
-        write_ctrl(ctrl)
+        self._write_ctrl(ctrl)
         self.recording_var.set("")
         self._update_rec_file_status()
 
     def _clear_recording(self):
         ctrl = read_ctrl()
         ctrl["record_command"] = "clear_record"
-        write_ctrl(ctrl)
+        self._write_ctrl(ctrl)
         self.recording_var.set("")
         self.rec_file_var.set("No recording")
 

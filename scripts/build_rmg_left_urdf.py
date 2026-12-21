@@ -2,8 +2,8 @@
 """Merge RM75-B arm URDF with GHand5 LEFT hand URDF into RMGhand_left.urdf.
 
 Usage:
-    python3 /home/gl/RMGhand/scripts/build_rmg_left_urdf.py
-    python3 /home/gl/RMGhand/scripts/build_rmg_left_urdf.py --hand /path/to/ghand5_left.urdf
+    python3 scripts/build_rmg_left_urdf.py
+    python3 scripts/build_rmg_left_urdf.py --hand /path/to/ghand5_left.urdf
 """
 
 from __future__ import annotations
@@ -12,6 +12,8 @@ import argparse
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+PKG_ROOT = Path(__file__).resolve().parents[1]
 
 HAND_MOUNT_XYZ = (0.0, 0.0, 0.0)
 HAND_MOUNT_RPY = (0.0, 0.0, 0.0)
@@ -125,9 +127,9 @@ def build_merged_urdf(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build merged RMGhand LEFT URDF")
-    parser.add_argument("--arm", type=Path, default=Path("/home/gl/RMGhand/urdf/rm75b_arm.urdf"))
-    parser.add_argument("--hand", type=Path, default=Path("/home/gl/RMGhand/urdf/ghand5_left.urdf"))
-    parser.add_argument("--out", type=Path, default=Path("/home/gl/RMGhand/urdf/RMGhand_left.urdf"))
+    parser.add_argument("--arm", type=Path, default=PKG_ROOT / "urdf/rm75b_arm.urdf")
+    parser.add_argument("--hand", type=Path, default=PKG_ROOT / "urdf/ghand5_left.urdf")
+    parser.add_argument("--out", type=Path, default=PKG_ROOT / "urdf/RMGhand_left.urdf")
     parser.add_argument("--mount-xyz", type=float, nargs=3, default=None)
     parser.add_argument("--mount-rpy", type=float, nargs=3, default=None)
     args = parser.parse_args()

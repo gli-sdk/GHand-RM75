@@ -10,16 +10,16 @@ This script converts to radians and replaces the first 7 joints (arm) in a
 
 Usage:
     # Use all frames (8313 frames -> ~138 s playback at 60 Hz)
-    python3 /home/gl/RMGhand/config/convert_teach_to_recording.py \
-        /home/gl/下载/7_14_1.txt
+    python3 config/convert_teach_to_recording.py \
+        ~/下载/7_14_1.txt
 
     # Downsample every 5th frame to shorten playback
-    python3 /home/gl/RMGhand/config/convert_teach_to_recording.py \
-        /home/gl/下载/7_14_1.txt --downsample 5
+    python3 config/convert_teach_to_recording.py \
+        ~/下载/7_14_1.txt --downsample 5
 
     # Also remove near-duplicate frames
-    python3 /home/gl/RMGhand/config/convert_teach_to_recording.py \
-        /home/gl/下载/7_14_1.txt --downsample 5 --compress
+    python3 config/convert_teach_to_recording.py \
+        ~/下载/7_14_1.txt --downsample 5 --compress
 """
 
 from __future__ import annotations
@@ -28,6 +28,8 @@ import argparse
 import json
 import math
 from pathlib import Path
+
+PKG_ROOT = Path(__file__).resolve().parents[1]
 
 
 ARM_DOF = 7
@@ -116,14 +118,14 @@ def main() -> None:
     parser.add_argument(
         "--template",
         type=Path,
-        default=Path("/home/gl/RMGhand/config/rmg_recording.json"),
+        default=PKG_ROOT / "config/rmg_recording.json",
         help="Recording template for metadata and hand joints",
     )
     parser.add_argument(
         "-o",
         "--output",
         type=Path,
-        default=Path("/home/gl/RMGhand/config/rmg_recording.json"),
+        default=PKG_ROOT / "config/rmg_recording.json",
         help="Output recording JSON path",
     )
     parser.add_argument(

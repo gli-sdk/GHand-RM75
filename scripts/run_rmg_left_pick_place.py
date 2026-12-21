@@ -5,10 +5,10 @@ Left-hand version of run_rmg_pick_place.py.
 All control/state files use separate paths to allow simultaneous right/left operation.
 
 Run:
-    /home/gl/isaac-sim-6.0.1/python.sh -u /home/gl/RMGhand/scripts/run_rmg_left_pick_place.py --mode gui --viz kit
+    python -u scripts/run_rmg_left_pick_place.py --mode gui --viz kit
 
 GUI:
-    python3 /home/gl/RMGhand/scripts/control_rmg_left_gui.py
+    python3 scripts/control_rmg_left_gui.py
 
 FIX: ff_mcp_aa AND index_mcp always use position-teleport instead of PD control.
 
@@ -32,15 +32,17 @@ from pathlib import Path
 
 from isaaclab.app import AppLauncher
 
+PKG_ROOT = Path(__file__).resolve().parents[1]
+
 parser = argparse.ArgumentParser()
 parser.add_argument("--mode", choices=["auto", "gui"], default="auto")
-parser.add_argument("--config", type=str, default="/home/gl/RMGhand/config/pick_place_poses.yaml")
-parser.add_argument("--usd", type=str, default="/home/gl/RMGhand/usd/RMGhand_left/RMGhand_left.usda")
+parser.add_argument("--config", type=str, default=str(PKG_ROOT / "config/pick_place_poses.yaml"))
+parser.add_argument("--usd", type=str, default=str(PKG_ROOT / "usd/RMGhand_left/RMGhand_left.usda"))
 parser.add_argument("--control-file", type=str, default="/tmp/rmg_left_control.json")
 parser.add_argument("--state-file", type=str, default="/tmp/rmg_left_state.json")
 parser.add_argument("--obj-control-file", type=str, default="/tmp/rmg_left_object_ctrl.json")
 parser.add_argument("--obj-state-file", type=str, default="/tmp/rmg_left_object_state.json")
-parser.add_argument("--record-file", type=str, default="/home/gl/RMGhand/config/rmg_left_recording.json")
+parser.add_argument("--record-file", type=str, default=str(PKG_ROOT / "config/rmg_left_recording.json"))
 parser.add_argument("--enable-ros2", action="store_true",
                     help="Publish joint states to ROS2 for real hardware sync")
 parser.add_argument("--table-side", choices=["front", "back", "left", "right"],
@@ -89,7 +91,7 @@ SMOOTH_ALPHA_PRESET = 0.85
 BOTTLE_RADIUS = 0.023
 BOTTLE_HEIGHT = 0.182
 BOTTLE_MASS = 0.37
-BOTTLE_USD_PATH = Path("/home/gl/RMGhand/meshes/water_bottle.usda")
+BOTTLE_USD_PATH = PKG_ROOT / "meshes/water_bottle.usda"
 
 TABLE_DEPTH = 0.5
 TABLE_WIDTH = 0.6
@@ -98,7 +100,6 @@ TABLE_THICKNESS = 0.03
 # ---------------------------------------------------------------------------
 # Paths — LEFT hand versions
 # ---------------------------------------------------------------------------
-PKG_ROOT = Path("/home/gl/RMGhand")
 URDF_PATH = PKG_ROOT / "urdf" / "RMGhand_left.urdf"
 
 

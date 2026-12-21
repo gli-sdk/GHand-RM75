@@ -10,7 +10,7 @@
   <xacro:arg name="ifname" default=""/>
 
   <!-- 独立灵巧手 URDF（官方关节名，effort/velocity=100） -->
-  <xacro:include filename="/home/gl/RMGhand/urdf/ghand5_right.urdf"/>
+  <xacro:include filename="ghand5_right.urdf"/>
 
   <!-- ghand-ros2 官方 ros2_control 配置 -->
   <xacro:include filename="$(find ghand_hardware_interface)/config/ghand.ros2_control.xacro"/>

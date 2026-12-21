@@ -108,7 +108,7 @@ hand_poses:
     little_pip: 0.0
     little_mcp: 0.0
   grasp:
-    # Grasp pose read from /home/gl/图片/截图/7_11.png (RM75-B + GHand5 Control GUI)
+    # Grasp pose read from 7_11.png (RM75-B + GHand5 Control GUI)
     thumb_mcp: 0.542
     thumb_tmc_fe: 0.338
     thumb_tmc_aa: 0.840

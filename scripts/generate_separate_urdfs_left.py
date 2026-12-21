@@ -2,7 +2,7 @@
 """generate_separate_urdfs_left.py — 生成独立的左手灵巧手 URDF
 
 输出：
-  - /home/gl/RMGhand/urdf/ghand5_left.urdf : GHand5 左手（18 关节）
+  - urdf/ghand5_left.urdf : GHand5 左手（18 关节）
 
 将 effort=0 / velocity=0 改为 100，网格路径替换为项目内路径。
 """
@@ -10,11 +10,13 @@
 from pathlib import Path
 import re
 
+PKG_ROOT = Path(__file__).resolve().parents[1]
+
 # 源文件 — 左手原始 URDF
-HAND_SRC = Path("/home/gl/rmg_ws/src/ghand_assets/ghand5_system/urdf/G5_left.urdf")
+HAND_SRC = Path.home() / "rmg_ws/src/ghand_assets/ghand5_system/urdf/G5_left.urdf"
 
 # 输出文件
-HAND_OUT = Path("/home/gl/RMGhand/urdf/ghand5_left.urdf")
+HAND_OUT = PKG_ROOT / "urdf/ghand5_left.urdf"
 
 # 网格路径替换
 HAND_MESH_OLD = "ghand5_system/meshes/hands/visual/left/"
@@ -24,7 +26,7 @@ HAND_MESH_NEW = "package://RMGhand/meshes/hand/left/"
 def generate_hand() -> None:
     if not HAND_SRC.exists():
         # 备选：从已有的左手 URDF 读取
-        alt = Path("/home/gl/RMGhand/urdf/ghand5_left.urdf")
+        alt = PKG_ROOT / "urdf/ghand5_left.urdf"
         if alt.exists():
             print(f"[INFO] Source not found, using existing: {alt}")
             return

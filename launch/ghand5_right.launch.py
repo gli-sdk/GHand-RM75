@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """ghand5_right.launch.py — 启动独立 GHand5 右手（使用 RMGhand 下的 URDF）
 
-使用 /home/gl/RMGhand/urdf/ghand5_right_hardware.urdf.xacro，
+使用 urdf/ghand5_right_hardware.urdf.xacro，
 关节名为 ghand-ros2 官方命名，effort/velocity=100。
 
 用法：
   # mock 硬件
-  ros2 launch /home/gl/RMGhand/launch/ghand5_right.launch.py use_mock_hardware:=true
+  ros2 launch launch/ghand5_right.launch.py use_mock_hardware:=true
 
   # 真实硬件（EtherCAT 示例）
-  ros2 launch /home/gl/RMGhand/launch/ghand5_right.launch.py profile:=ethercat_default ifname:=enx000000000000
+  ros2 launch launch/ghand5_right.launch.py profile:=ethercat_default ifname:=enx000000000000
 """
+
+from pathlib import Path
+from shlex import quote
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, ExecuteProcess
@@ -23,6 +26,8 @@ from launch.substitutions import (
 )
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
+
+PKG_ROOT = Path(__file__).resolve().parents[1]
 
 
 def generate_launch_description():
@@ -86,7 +91,7 @@ def generate_launch_description():
         [
             PathJoinSubstitution([FindExecutable(name="xacro")]),
             " ",
-            "/home/gl/RMGhand/urdf/ghand5_right_hardware.urdf.xacro",
+            quote(str(PKG_ROOT / "urdf/ghand5_right_hardware.urdf.xacro")),
             " use_mock_hardware:=",
             use_mock_hardware,
             " profile_file:=",

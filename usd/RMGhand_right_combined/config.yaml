@@ -1,5 +1,5 @@
-asset_path: /home/gl/RMGhand/urdf/RMGhand_right.urdf
-usd_dir: /home/gl/RMGhand/usd/RMGhand_right_combined
+asset_path: urdf/RMGhand_right.urdf
+usd_dir: usd/RMGhand_right_combined
 usd_file_name: RMGhand_right/RMGhand_right.usda
 force_usd_conversion: true
 make_instanceable: true
@@ -16,7 +16,7 @@ replace_cylinders_with_capsules: false
 merge_mesh: false
 ros_package_paths:
 - name: RMGhand
-  path: /home/gl/RMGhand
+  path: .
 robot_type: Default
 run_asset_transformer: true
 run_multi_physics_conversion: true

@@ -11,6 +11,7 @@
 """
 
 import json
+import math
 import os
 import sys
 import time
@@ -29,6 +30,7 @@ ARM_JOINT_NAMES = [
     "joint_4", "joint_5", "joint_6", "joint_7",
 ]
 PUBLISH_RATE = 100  # Hz
+MAX_ARM_SPEED = 3.14  # rad/s，左右手组合 URDF 的七轴速度上限
 
 
 class ArmDirectPublisher(Node):
@@ -43,8 +45,10 @@ class ArmDirectPublisher(Node):
         arm_topic = self.get_parameter("arm_topic").value
 
         self._arm_pub = self.create_publisher(Jointpos, arm_topic, 10)
-        self._last_targets = [0.0] * 7
-        self._last_targets_valid = False  # 只有收到真机状态后才为 True
+        self._last_targets = None  # 仅保存真机反馈
+        self._feedback_time = None
+        self._last_command = None
+        self._command_time = None
         self._dof_map = {}
         self._timer = self.create_timer(1.0 / self._rate, self._tick)
 
@@ -56,10 +60,13 @@ class ArmDirectPublisher(Node):
 
     def _on_joint_state(self, msg: JointState):
         """从 rm_driver 接收真机关节位置。"""
-        if len(msg.name) >= 7 and len(msg.position) >= 7:
-            self._last_targets = [float(msg.position[i]) for i in range(7)]
-            self._last_targets_valid = True
-            self._write_targets_file()
+        positions = dict(zip(msg.name, msg.position))
+        joints = [positions.get(name, math.nan) for name in ARM_JOINT_NAMES]
+        if not all(math.isfinite(v) for v in joints):
+            return
+        self._last_targets = joints
+        self._feedback_time = time.monotonic()
+        self._write_targets_file()
 
     def _write_targets_file(self):
         """写入 /tmp/arm_real_targets.json 供 GUI 读取。"""
@@ -73,10 +80,11 @@ class ArmDirectPublisher(Node):
             pass
 
     def _tick(self):
+        active = False
         try:
-            # 每 tick 都写入真机目标文件（即使不发送指令）
-            if self._last_targets_valid:
-                self._write_targets_file()
+            now = time.monotonic()
+            if self._feedback_time is None or now - self._feedback_time > 0.5:
+                return
 
             if not os.path.exists(self._control_file):
                 return
@@ -88,42 +96,62 @@ class ArmDirectPublisher(Node):
             with open(self._control_file, "r") as f:
                 data = json.load(f)
 
-            dm = data.get("dof_name_map", {})
-            if dm:
-                self._dof_map = dm
-            real_speed = float(data.get("arm_real_speed", 0.5))
+            # 手动和回放共用同一同步开关。缺失、关闭或无效时停止下发。
+            limit = float(data.get("ros2_vel_limit_arm", 0.0))
+            if not math.isfinite(limit) or limit <= 0:
+                return
+            # 直驱面板独立设置实机百分比；普通面板的 rad/step 按 60 Hz 换算。
+            if "arm_real_speed" in data:
+                speed = float(data["arm_real_speed"])
+                if not 0 < speed <= 1:
+                    return
+                velocity = MAX_ARM_SPEED * speed
+            else:
+                velocity = min(MAX_ARM_SPEED, limit * 60.0)
+            self._dof_map = data.get("dof_name_map", {})
 
             if data.get("mode") == "auto":
                 # 回放模式：仿真在播放录制轨迹 → 读 state.json
                 targets = self._from_state()
             else:
                 # 手动模式：GUI 滑块直驱 → 读 control.json
-                if data.get("ros2_vel_limit_arm", 0.0) <= 0.0:
-                    return
                 jt = data.get("joint_targets_by_index", {})
                 if not jt or not self._dof_map:
                     return
                 targets = self._from_gui(jt)
 
-            if targets is None:
+            if targets is None or not all(math.isfinite(v) for v in targets):
                 return
-            if all(abs(t - l) < 1e-6 for t, l in zip(targets, self._last_targets)):
-                return
-            self._last_targets = targets
 
+            # 首次启用从实测位置起步。后续按上一条指令限速，不累积延迟时间。
+            start = self._last_command or self._last_targets
+            dt = 1.0 / self._rate
+            if self._last_command is not None:
+                dt = min(dt, now - self._command_time)
+            delta = [t - x for t, x in zip(targets, start)]
+            distance = max(map(abs, delta))
+            if distance < 1e-6:
+                active = True  # 保留已到达的指令，避免反馈滞后引起重复下发
+                return
+            scale = min(1.0, velocity * dt / distance)
             msg = Jointpos()
-            msg.joint = [float(t) for t in targets]
+            msg.joint = [x + d * scale for x, d in zip(start, delta)]
             msg.follow = False
             msg.expand = 0.0
             msg.dof = 7
             self._arm_pub.publish(msg)
-            self._write_targets_file()
+            self._last_command = list(msg.joint)
+            self._command_time = now
+            active = True
 
         except Exception as e:
             self.get_logger().debug(f"tick: {e}")
+        finally:
+            if not active:
+                self._last_command = None
 
     def _from_gui(self, jt: dict) -> list[float] | None:
-        targets = list(self._last_targets)
+        targets = list(self._last_command or self._last_targets)
         for name in ARM_JOINT_NAMES:
             idx = self._dof_map.get(name)
             if idx is not None:
@@ -142,11 +170,13 @@ class ArmDirectPublisher(Node):
         phys = state.get("joint_positions_by_index", {})
         if not phys or not self._dof_map:
             return None
-        targets = list(self._last_targets)
+        targets = list(self._last_command or self._last_targets)
         for name in ARM_JOINT_NAMES:
             idx = self._dof_map.get(name)
             if idx is not None:
-                targets[ARM_JOINT_NAMES.index(name)] = float(phys.get(str(idx), 0.0))
+                if str(idx) not in phys:
+                    return None
+                targets[ARM_JOINT_NAMES.index(name)] = float(phys[str(idx)])
         return targets
 
 

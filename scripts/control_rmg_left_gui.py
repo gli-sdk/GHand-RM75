@@ -20,6 +20,8 @@ from tkinter import ttk
 import yaml
 import xml.etree.ElementTree as ET
 
+PKG_ROOT = Path(__file__).resolve().parents[1]
+
 try:
     from ghand import JointCommand, JointId, ProductType, configure_logging
     from ghand.ghand import CommType, GHand
@@ -32,9 +34,9 @@ CONTROL_FILE     = Path("/tmp/rmg_left_control.json")
 STATE_FILE       = Path("/tmp/rmg_left_state.json")
 OBJ_CONTROL_FILE = Path("/tmp/rmg_left_object_ctrl.json")
 OBJ_STATE_FILE   = Path("/tmp/rmg_left_object_state.json")
-CONFIG_FILE      = Path("/home/gl/RMGhand/config/pick_place_poses.yaml")
-URDF_FILE        = Path("/home/gl/RMGhand/urdf/RMGhand_left.urdf")
-RECORD_FILE      = Path("/home/gl/RMGhand/config/rmg_left_recording.json")
+CONFIG_FILE      = PKG_ROOT / "config/pick_place_poses.yaml"
+URDF_FILE        = PKG_ROOT / "urdf/RMGhand_left.urdf"
+RECORD_FILE      = PKG_ROOT / "config/rmg_left_recording.json"
 
 GRIP_CURL_JOINTS = [
     "thumb_mcp", "thumb_tmc_fe",
@@ -742,7 +744,7 @@ class ControlGUI:
         ctrl["grasp_force"]            = self.grasp_force_var.get()
         if extra:
             ctrl.update(extra)
-        write_ctrl(ctrl)
+        self._write_ctrl(ctrl)
         self.last_published.update({int(k): v for k, v in jt.items()})
 
     def _apply_preset(self, arm_preset, hand_preset: str):
@@ -853,18 +855,16 @@ class ControlGUI:
         self.ros2_vel_arm_label_var.set(f"{v:.3f} rad/step (~{v*60:.1f} rad/s)")
         if self.ros2_sync_var.get():
             ctrl = read_ctrl()
-            ctrl["ros2_vel_limit_arm"]  = v
             ctrl["ros2_vel_limit_hand"] = self.ros2_vel_limit_hand_var.get()
-            write_ctrl(ctrl)
+            self._write_ctrl(ctrl)
 
     def _on_vel_limit_hand_change(self, value: str):
         v = float(value)
         self.ros2_vel_hand_label_var.set(f"{v:.3f} rad/step (~{v*60:.1f} rad/s)")
         if self.ros2_sync_var.get():
             ctrl = read_ctrl()
-            ctrl["ros2_vel_limit_arm"]  = self.ros2_vel_limit_arm_var.get()
             ctrl["ros2_vel_limit_hand"] = v
-            write_ctrl(ctrl)
+            self._write_ctrl(ctrl)
 
     def _start_hand_sync(self):
         if self._hand_sync_running:
@@ -889,33 +889,38 @@ class ControlGUI:
             self.ros2_sync_status.config(text="● 未开启", foreground="gray")
             self.ros2_sync_btn.config(fg="gray", font=("", 9))
         ctrl = read_ctrl()
-        ctrl["ros2_vel_limit_arm"]  = self.ros2_vel_limit_arm_var.get()  if enabled else 0.0
         ctrl["ros2_vel_limit_hand"] = self.ros2_vel_limit_hand_var.get() if enabled else 0.0
-        write_ctrl(ctrl)
+        self._write_ctrl(ctrl)
         if enabled:
             self._start_hand_sync()
         else:
             self._stop_hand_sync()
 
+    def _write_ctrl(self, ctrl: dict):
+        # 回放和录制命令不能沿用上一次会话的实机同步设置。
+        ctrl["ros2_vel_limit_arm"] = self.ros2_vel_limit_arm_var.get() if self.ros2_sync_var.get() else 0.0
+        ctrl.pop("arm_real_speed", None)
+        write_ctrl(ctrl)
+
     def _start_demo(self):
         ctrl = read_ctrl(); ctrl["mode"] = "auto"; ctrl["auto_command"] = "run_demo"
-        write_ctrl(ctrl); self.mode_var.set("auto")
+        self._write_ctrl(ctrl); self.mode_var.set("auto")
 
     def _stop_demo(self):
         ctrl = read_ctrl(); ctrl["mode"] = "manual"; ctrl["auto_command"] = "stop"
-        write_ctrl(ctrl); self.mode_var.set("manual")
+        self._write_ctrl(ctrl); self.mode_var.set("manual")
 
     def _start_record(self):
         ctrl = read_ctrl(); ctrl["mode"] = "manual"; ctrl["record_command"] = "start_record"
-        write_ctrl(ctrl); self.mode_var.set("manual"); self.recording_var.set("● REC")
+        self._write_ctrl(ctrl); self.mode_var.set("manual"); self.recording_var.set("● REC")
 
     def _stop_record(self):
         ctrl = read_ctrl(); ctrl["record_command"] = "stop_record"
-        write_ctrl(ctrl); self.recording_var.set(""); self._update_rec_file_status()
+        self._write_ctrl(ctrl); self.recording_var.set(""); self._update_rec_file_status()
 
     def _clear_recording(self):
         ctrl = read_ctrl(); ctrl["record_command"] = "clear_record"
-        write_ctrl(ctrl); self.recording_var.set(""); self.rec_file_var.set("No recording")
+        self._write_ctrl(ctrl); self.recording_var.set(""); self.rec_file_var.set("No recording")
 
     def _release_throw(self):
         self.grasp_force_var.set(False)

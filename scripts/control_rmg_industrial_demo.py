@@ -28,6 +28,8 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import ttk
 
+PKG_ROOT = Path(__file__).resolve().parents[1]
+
 # ── GHand SDK (懒加载, 避免 native 库与 tkinter 冲突) ─────
 _GHAND_SDK = None
 
@@ -47,7 +49,7 @@ def _get_ghand_sdk():
 
 # ── 常量 ──────────────────────────────────────────────────
 CONTROL_FILE   = Path("/tmp/rmg_control.json")
-CONFIG_FILE    = Path("/home/gl/RMGhand/config/industrial_demo_poses.txt")
+CONFIG_FILE    = PKG_ROOT / "config/industrial_demo_poses.txt"
 
 BRIDGE_PTY_PATH  = "/tmp/ghand_tty_right"
 GHAND_SLAVE_ID   = 0x32       # 50
@@ -331,7 +333,7 @@ class IndustrialDemoGUI:
 
         # ── 参数 ──
         self._hold_time = 0.5       # 按压保持秒数
-        self._arm_speed = 0.08      # 机械臂移动速度 (rad/step)
+        self._arm_speed = 0.08      # 实机臂速比例，0.08 表示 8%
         self._finger_pip_max = 20.0    # 中指 PIP 最大弯曲角度 (°) — 降低防堵转
         self._finger_mcp_max = 15.0    # 中指 MCP 最大弯曲角度 (°)
         self._finger_pip_preset = 10.0 # 中指 PIP 预弯角度 (°)

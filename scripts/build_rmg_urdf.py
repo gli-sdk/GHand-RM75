@@ -14,6 +14,8 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+PKG_ROOT = Path(__file__).resolve().parents[1]
+
 # ---------------------------------------------------------------------------
 # Tune these to calibrate the hand orientation on the RM75-B wrist.
 # ---------------------------------------------------------------------------
@@ -142,9 +144,9 @@ def build_merged_urdf(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build merged RMGhand URDF")
-    parser.add_argument("--arm", type=Path, default=Path("/home/gl/RM75-B/urdf/RM75-B.urdf"))
-    parser.add_argument("--hand", type=Path, default=Path("/home/gl/GHand/ghand-assets/ghand5_system/urdf/ghand5_right.urdf"))
-    parser.add_argument("--out", type=Path, default=Path("/home/gl/RMGhand/urdf/RMGhand.urdf"))
+    parser.add_argument("--arm", type=Path, default=Path.home() / "RM75-B/urdf/RM75-B.urdf")
+    parser.add_argument("--hand", type=Path, default=Path.home() / "GHand/ghand-assets/ghand5_system/urdf/ghand5_right.urdf")
+    parser.add_argument("--out", type=Path, default=PKG_ROOT / "urdf/RMGhand.urdf")
     parser.add_argument("--mount-xyz", type=float, nargs=3, default=None)
     parser.add_argument("--mount-rpy", type=float, nargs=3, default=None)
     args = parser.parse_args()

@@ -2,18 +2,21 @@
 """Convert RMGhand_right.urdf (RM75B arm + right hand) into Isaac Lab USD.
 
 Run:
-    /home/gl/isaac-sim-6.0.1/python.sh /home/gl/RMGhand/scripts/convert_rmghand_right_usd.py --headless
+    python scripts/convert_rmghand_right_usd.py --headless
 """
 from __future__ import annotations
 
 import argparse
 import os
+from pathlib import Path
 
 from isaaclab.app import AppLauncher
 
+PKG_ROOT = Path(__file__).resolve().parents[1]
+
 parser = argparse.ArgumentParser(description="Convert RMGhand RIGHT combined URDF to USD")
-parser.add_argument("--urdf", type=str, default="/home/gl/RMGhand/urdf/RMGhand_right.urdf")
-parser.add_argument("--usd-dir", type=str, default="/home/gl/RMGhand/usd/RMGhand_right_combined")
+parser.add_argument("--urdf", type=str, default=str(PKG_ROOT / "urdf/RMGhand_right.urdf"))
+parser.add_argument("--usd-dir", type=str, default=str(PKG_ROOT / "usd/RMGhand_right_combined"))
 parser.add_argument("--collision", type=str, default="ConvexDecomposition",
                     choices=["ConvexDecomposition", "ConvexHull", "BoundingSphere", "BoundingCube"])
 parser.add_argument("--self-collision", action="store_true", default=True)
@@ -40,7 +43,7 @@ def main():
         fix_base=args_cli.fix_base, merge_fixed_joints=True,
         force_usd_conversion=True, self_collision=args_cli.self_collision,
         collision_type=args_cli.collision.replace("ConvexDecomposition", "Convex Decomposition"),
-        ros_package_paths=[{"name": "RMGhand", "path": "/home/gl/RMGhand"}],
+        ros_package_paths=[{"name": "RMGhand", "path": str(PKG_ROOT)}],
         joint_drive=None,
     )
 

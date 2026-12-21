@@ -2,10 +2,10 @@
 """合并臂+手录制文件。
 
 用法:
-  python3 /home/gl/RMGhand/config/merge_arm_hand_recording.py \
-      --arm /home/gl/RMGhand/config/rmg_left_recording_arm.json \
-      --hand /home/gl/RMGhand/config/rmg_left_recording_hand.json \
-      -o /home/gl/RMGhand/config/rmg_left_recording.json
+  python3 config/merge_arm_hand_recording.py \
+      --arm config/rmg_left_recording_arm.json \
+      --hand config/rmg_left_recording_hand.json \
+      -o config/rmg_left_recording.json
 
 说明:
   --arm  : 只有臂关节的录制文件（从示教.txt转换来的，手关节固定）
@@ -22,6 +22,8 @@ import json
 import math
 from pathlib import Path
 
+PKG_ROOT = Path(__file__).resolve().parents[1]
+
 ARM_DOF = 7
 
 
@@ -35,7 +37,7 @@ def main():
     parser.add_argument("--arm", type=Path, required=True, help="Arm recording JSON")
     parser.add_argument("--hand", type=Path, required=True, help="Hand recording JSON")
     parser.add_argument("-o", "--output", type=Path,
-                        default=Path("/home/gl/RMGhand/config/rmg_left_recording.json"))
+                        default=PKG_ROOT / "config/rmg_left_recording.json")
     args = parser.parse_args()
 
     arm_data = load_recording(args.arm)

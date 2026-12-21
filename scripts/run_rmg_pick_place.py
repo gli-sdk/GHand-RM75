@@ -12,10 +12,10 @@ Supports:
   --enable-ros2 : publish joint states to ROS2 for real-hardware sync
 
 Run example (sim only):
-    /home/gl/isaac-sim-6.0.1/python.sh /home/gl/RMGhand/scripts/run_rmg_pick_place.py --mode gui
+    python scripts/run_rmg_pick_place.py --mode gui
 
 Run example (with real hardware):
-    /home/gl/isaac-sim-6.0.1/python.sh /home/gl/RMGhand/scripts/run_rmg_pick_place.py --mode gui --enable-ros2
+    python scripts/run_rmg_pick_place.py --mode gui --enable-ros2
 
 FIX: ff_mcp_aa (index finger abduction) AND index_mcp (its direct child joint)
      always use position-teleport mode instead of PD control.
@@ -38,15 +38,17 @@ from pathlib import Path
 
 from isaaclab.app import AppLauncher
 
+PKG_ROOT = Path(__file__).resolve().parents[1]
+
 parser = argparse.ArgumentParser()
 parser.add_argument("--mode", choices=["auto", "gui"], default="auto")
-parser.add_argument("--config", type=str, default="/home/gl/RMGhand/config/pick_place_poses.yaml")
-parser.add_argument("--usd", type=str, default="/home/gl/RMGhand/usd/v2/RMGhand.usda")
+parser.add_argument("--config", type=str, default=str(PKG_ROOT / "config/pick_place_poses.yaml"))
+parser.add_argument("--usd", type=str, default=str(PKG_ROOT / "usd/v2/RMGhand.usda"))
 parser.add_argument("--control-file", type=str, default="/tmp/rmg_control.json")
 parser.add_argument("--state-file", type=str, default="/tmp/rmg_state.json")
 parser.add_argument("--obj-control-file", type=str, default="/tmp/rmg_object_ctrl.json")
 parser.add_argument("--obj-state-file", type=str, default="/tmp/rmg_object_state.json")
-parser.add_argument("--record-file", type=str, default="/home/gl/RMGhand/config/rmg_recording.json")
+parser.add_argument("--record-file", type=str, default=str(PKG_ROOT / "config/rmg_recording.json"))
 parser.add_argument("--table-side", choices=["front", "back", "left", "right"],
                     default="front",
                     help="Which side of pedestal to place the table: "
@@ -111,7 +113,6 @@ TABLE_THICKNESS = 0.03  # table top slab thickness
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-PKG_ROOT = Path("/home/gl/RMGhand")
 URDF_PATH = PKG_ROOT / "urdf" / "RMGhand.urdf"
 
 

@@ -1,5 +1,5 @@
 asset_path: /tmp/tmp42r3xefd.urdf
-usd_dir: /home/gl/RMGhand/usd/v2
+usd_dir: usd/v2
 usd_file_name: RMGhand.usda
 force_usd_conversion: true
 make_instanceable: true
